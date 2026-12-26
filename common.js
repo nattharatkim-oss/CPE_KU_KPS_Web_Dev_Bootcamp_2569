@@ -15,6 +15,49 @@ const $ = (id) => document.getElementById(id);
 let certs = JSON.parse(localStorage.getItem(KEY_ITEMS)) || [];
 let goal = Number(localStorage.getItem(KEY_GOAL)) || 10;
 
+const initialCerts = [
+  {
+    id: 2026122601,
+    title: "ผ่านการอบรม CPE KU KPS Web Dev Bootcamp 2569",
+    issuer: "มหาวิทยาลัยเกษตรศาสตร์ กำแพงแสน",
+    category: "training",
+    date: "2026-12-26",
+    rank: "เข้าร่วม",
+    link: "https://drive.google.com/drive/folders/1l1Dvvx7UPFHd05m6bgfvAK-u6Dimfq4b",
+    note: "ผมผ่านการเรียนรู้หลักสูตร เรียนรู้โครงสร้างและพื้นฐานการพัฒนาเว็บแอปพลิเคชันด้วยภาษา HTML, CSS และ JavaScript ซึ่งผมมองว่าเป็นพื้นฐานของการเขียนโค้ด เพราะการเขียนโค้ดต้องการอาศัยความคุ้นเคย ความเข้าใจของหลักการภาษาของโค้ดนั้นๆ และการสามารถนำไปใช้ได้จริงเพื่อเป็นประโยชน์ต่อส่วนรวม ผมจึงสามารถนำมุมมองนี้ไปต่อยอดกับวิศวกรรมคอมพิวเตอร์และการทำงานได้ครับ"
+  },
+  {
+    id: 2026122602,
+    title: "ผ่านการอบรมโครงการ CPE KU KPS Mobile App Maker",
+    issuer: "มหาวิทยาลัยเกษตรศาสตร์ กำแพงแสน คณะวิศวกรรมคอมพิวเตอร์",
+    category: "training",
+    date: "2026-12-26",
+    rank: "เข้าร่วม",
+    link: "https://drive.google.com/drive/folders/1l1Dvvx7UPFHd05m6bgfvAK-u6Dimfq4b",
+    note: "ผ่านการเรียนรู้หลักสูตรการออกแบบและพัฒนาแอปพลิเคชันด้วย MIT App Inventor"
+  }
+];
+
+
+let changed = false;
+
+initialCerts.forEach((item) => {
+  const existing = certs.find((c) => c.id === item.id);
+
+  if (!existing) {
+    certs.push(item);
+    changed = true;
+  } else if (existing.link !== item.link) {
+    existing.link = item.link;
+    changed = true;
+  }
+});
+
+if (changed) {
+  save();
+}
+
+
 function save() {
   localStorage.setItem(KEY_ITEMS, JSON.stringify(certs));
 }
