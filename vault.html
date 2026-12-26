@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cert Vault | คลังของฉัน</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="nav">
+        <a class="brand" href="index.html">▣ Cert Vault</a>
+        <div class="nav-links">
+            <a class="nav-btn" href="index.html">เพิ่มเกียรติบัตร</a>
+            <a class="nav-btn active" href="vault.html">คลังของฉัน</a>
+        </div>
+        <button type="button" id="theme-btn" class="icon-btn" aria-label="สลับธีมมืด/สว่าง">◐</button>
+    </div>
+
+    <div class="hero small">
+        <p class="eyebrow">MY VAULT</p>
+        <div class="big-num" id="big-total">0</div>
+        <h1 class="h1-sm">เกียรติบัตรในคลังของฉัน</h1>
+        <p id="hero-msg" class="sub"></p>
+        <div class="hero-actions">
+            <a href="index.html" class="btn btn-primary">+ เพิ่มเกียรติบัตร</a>
+            <a href="#library" class="btn btn-glass">ค้นหาในคลัง ›</a>
+        </div>
+    </div>
+
+    <div class="sec">
+        <div class="row">
+            <div class="col-3 col-s-6"><div class="stat s-blue"><div class="num" id="st-year">0</div><div class="lbl">ที่ได้รับในปีนี้</div></div></div>
+            <div class="col-3 col-s-6"><div class="stat s-yellow"><div class="num small" id="st-top">—</div><div class="lbl">หมวดที่มากที่สุด</div></div></div>
+            <div class="col-3 col-s-6"><div class="stat s-green"><div class="num" id="st-percent">0%</div><div class="lbl">ความคืบหน้าสู่เป้าหมาย</div></div></div>
+            <div class="col-3 col-s-6"><div class="stat s-pink"><div class="num" id="st-left">0</div><div class="lbl">เหลืออีก (ใบ) ถึงเป้าหมาย</div></div></div>
+        </div>
+        <div class="row">
+            <div class="col-6 col-s-12">
+                <div class="panel">
+                    <h2>เป้าหมายของฉัน</h2>
+                    <div class="bar big"><div id="goal-fill" class="bar-fill goal"></div></div>
+                    <p id="goal-text" class="muted"></p>
+                    <div class="goal-form">
+                        <input type="number" id="goal-input" min="1" max="500" placeholder="ตั้งเป้าหมายใหม่ (ใบ)">
+                        <button type="button" id="goal-btn" class="btn btn-primary">ตั้งเป้าหมาย</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-s-12">
+                <div class="panel">
+                    <h2>สัดส่วนแต่ละหมวด</h2>
+                    <div id="cat-bars"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="sec" id="library">
+        <h2 class="sec-title">ค้นหาในคลัง</h2>
+        <div class="toolbar">
+            <input type="search" id="search" placeholder="ค้นหาชื่อ หน่วยงาน หรือบันทึก...">
+            <div id="chips" class="chips"></div>
+            <div id="result-count" class="muted"></div>
+        </div>
+        <div class="row" id="grid"></div>
+        <div id="empty" class="empty"></div>
+    </div>
+
+    <div id="toasts" class="toasts"></div>
+    <footer>ณัฐรัชน์ ขันแก้วกาศ · wsk</footer>
+
+    <script src="common.js"></script>
+    <script src="vault.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cert Vault | เพิ่มเกียรติบัตร</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="nav">
+        <a class="brand" href="index.html">▣ Cert Vault</a>
+        <div class="nav-links">
+            <a class="nav-btn active" href="index.html">เพิ่มเกียรติบัตร</a>
+            <a class="nav-btn" href="vault.html">คลังของฉัน</a>
+        </div>
+        <button type="button" id="theme-btn" class="icon-btn" aria-label="สลับธีมมืด/สว่าง">◐</button>
+    </div>
+
+    <div class="hero">
+        <p class="eyebrow">CERT VAULT</p>
+        <h1>ทุกความสำเร็จ<br>ควรถูกเก็บไว้</h1>
+        <p class="sub">บันทึกเกียรติบัตรการแข่งขัน อบรม ทักษะ กิจกรรม และผลงานสร้างสรรค์ ข้อมูลไม่หายแม้ปิดเว็บ</p>
+        <div class="hero-pill">ตอนนี้มี <b id="hero-count">0</b> ใบในคลังของคุณ</div>
+        <div class="hero-actions">
+            <a href="#form" class="btn btn-primary">เริ่มเพิ่มเกียรติบัตร</a>
+            <a href="vault.html" class="btn btn-glass">ดูคลังของฉัน ›</a>
+        </div>
+    </div>
+
+    <div class="sec" id="form">
+        <h2 class="sec-title">เพิ่มเกียรติบัตรใบใหม่</h2>
+        <p class="sec-sub">กรอกข้อมูลทางซ้าย แล้วดูการ์ดตัวอย่างอัปเดตสดทางขวา</p>
+        <div class="row">
+            <div class="col-6 col-s-12">
+                <div class="panel">
+                    <div class="form">
+                        <label>ชื่อเกียรติบัตร *<input type="text" id="f-title" placeholder="เช่น ชนะเลิศแข่งขันหุ่นยนต์ระดับจังหวัด"></label>
+                        <label>หน่วยงานที่ออกให้ *<input type="text" id="f-issuer" placeholder="เช่น สพม. สมุทรสาคร"></label>
+                        <label>หมวดหมู่ *<select id="f-cat"><option value="">เลือกหมวดหมู่</option></select></label>
+                        <div class="form-row">
+                            <label>วันที่ได้รับ *<input type="date" id="f-date"></label>
+                            <label>ผลที่ได้
+                                <select id="f-rank">
+                                    <option value="">ไม่ระบุ</option>
+                                    <option value="ชนะเลิศ">ชนะเลิศ</option>
+                                    <option value="รองชนะเลิศ">รองชนะเลิศ</option>
+                                    <option value="ชมเชย">ชมเชย</option>
+                                    <option value="เข้าร่วม">เข้าร่วม / ผ่านการอบรม</option>
+                                </select>
+                            </label>
+                        </div>
+                        <label>ลิงก์ไฟล์เกียรติบัตร (ถ้ามี)<input type="url" id="f-link" placeholder="https://drive.google.com/..."></label>
+                        <label>บันทึกเพิ่มเติม<textarea id="f-note" rows="3" placeholder="เช่น ทำงานเป็นทีม 3 คน"></textarea></label>
+                        <div id="form-msg" class="form-msg"></div>
+                        <button type="button" id="save-btn" class="btn btn-primary">บันทึกเกียรติบัตร</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-s-12">
+                <div class="preview-box">
+                    <div class="muted preview-label">ตัวอย่างการ์ด</div>
+                    <div id="preview"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="sec">
+        <h2 class="sec-title">เพิ่มล่าสุด</h2>
+        <div class="row" id="recent"></div>
+        <div id="recent-empty" class="empty">ยังไม่มีเกียรติบัตร เริ่มบันทึกใบแรกได้จากฟอร์มด้านบนเลย</div>
+    </div>
+
+    <div id="toasts" class="toasts"></div>
+    <footer>ณัฐรัชน์ ขันแก้วกาศ · wsk</footer>
+
+    <script src="common.js"></script>
+    <script src="add.js"></script>
+</body>
+</html>
